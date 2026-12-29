@@ -9,7 +9,7 @@ interface Props {
 const {
   title = 'Nicolas Cajueiro — Backend Java/Spring Boot',
   description =
-    'Desenvolvedor backend júnior em Java e Spring Boot. APIs REST, mensageria com RabbitMQ, PostgreSQL e Docker. Projetos no ar e disponível para vaga remota.',
+    'Desenvolvedor backend júnior em Java e Spring Boot. APIs REST, mensageria com RabbitMQ, PostgreSQL e Docker. Projetos no ar, incluindo o LedgerLens, ledger de dupla entrada com saldo derivado.',
 } = Astro.props;
 
 const site = 'https://devnic0las.tech';
@@ -23,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content="Nicolas Cajueiro" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#08090b" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -36,13 +36,19 @@ const canonical = new URL(Astro.url.pathname, site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Nicolas Cajueiro" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={`${site}/projects/ledger-lens.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Tela de login do LedgerLens" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site}/projects/ledger-lens.png`} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <slot />
     <script>
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

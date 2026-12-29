@@ -1,21 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
- 
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
 :root {
-  --bg: #0a0a0a;
-  --bg-card: #111111;
-  --bg-subtle: #161616;
-  --border: #222222;
-  --border-hover: #333333;
-  --text-primary: #f0f0f0;
-  --text-secondary: #888888;
-  --text-muted: #444444;
+  color-scheme: dark;
+
+  --bg: #08090b;
+  --bg-card: #0f1113;
+  --bg-subtle: #14171a;
+  --border: #1c1f23;
+  --border-hover: #2a2f35;
+  --border-strong: #343a42;
+  --text-primary: #f2f4f1;
+  --text-secondary: #9aa39c;
+  --text-muted: #5b635e;
   --accent: #4ade80;
-  --accent-dim: #2a2a2a;
+  --accent-strong: #86efac;
+  --accent-dim: rgba(74, 222, 128, 0.12);
+  --accent-line: rgba(74, 222, 128, 0.35);
   --font-sans: 'DM Sans', sans-serif;
   --font-mono: 'DM Mono', monospace;
 
+  /* Superfícies e forma */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 60px -32px rgba(0, 0, 0, 0.85);
+  --container: 860px;
+
   /* Escala tipográfica — níveis intencionais de hierarquia */
-  --text-display: clamp(2.5rem, 7vw, 4.25rem);   /* nome no hero */
+  --text-display: clamp(2.4rem, 6.5vw, 4rem);    /* nome no hero */
   --text-section: clamp(1.5rem, 3vw, 1.9rem);    /* título de seção */
   --text-featured: clamp(1.5rem, 3.5vw, 1.85rem);/* projeto em destaque */
   --text-project: 1.2rem;                        /* projeto secundário */
@@ -28,13 +40,13 @@
   --space-section: clamp(3rem, 7vw, 5.5rem);
   --space-head: clamp(1.75rem, 4vw, 2.5rem);
 }
- 
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
- 
+
 html {
   scroll-behavior: smooth;
   background: var(--bg);
@@ -45,7 +57,7 @@ body {
   background: var(--bg);
   color: var(--text-primary);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -56,7 +68,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -65,25 +77,24 @@ img, svg {
   max-width: 100%;
 }
 
- 
 ::selection {
-  background: #2a2a2a;
-  color: #f0f0f0;
+  background: rgba(74, 222, 128, 0.25);
+  color: #fff;
 }
- 
+
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-hover);
-  border-radius: 2px;
+  background: var(--border-strong);
+  border-radius: 999px;
 }
- 
+
 .container {
-  max-width: 760px;
+  max-width: var(--container);
   margin: 0 auto;
   padding: 0 clamp(1rem, 4vw, 2rem);
 }
@@ -93,10 +104,29 @@ img, svg {
   scroll-margin-top: 5.5rem;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #08140c;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 [data-animate] {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 300ms ease, transform 300ms ease;
+  transform: translateY(14px);
+  transition: opacity 400ms ease, transform 400ms ease;
 }
 
 [data-animate].is-visible {
@@ -113,9 +143,11 @@ img, svg {
     transform: none;
     transition: none;
   }
+  .skip-link {
+    transition: none;
+  }
 }
 
- 
 .section-label {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -128,16 +160,26 @@ img, svg {
   gap: 0.75rem;
 }
 
+.section-label::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
 .section-label::after {
   content: '';
   display: block;
   height: 1px;
   width: 48px;
-  background: var(--border);
+  background: linear-gradient(90deg, var(--border-strong), transparent);
 }
 
 h1, h2, h3 {
-  font-weight: 400;
+  font-weight: 500;
 }
 
 h2 {
@@ -151,10 +193,8 @@ h2 {
   margin-bottom: var(--space-head);
 }
 
- 
 .divider {
   border: none;
   border-top: 1px solid var(--border);
   margin: 0;
 }
- 

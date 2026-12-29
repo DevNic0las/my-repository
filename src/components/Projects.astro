@@ -2,22 +2,37 @@
 const projects = [
   {
     number: "01",
+    name: "LedgerLens",
+    highlight:
+      "Ledger de dupla entrada onde o saldo é derivado dos lançamentos — nunca armazenado — com idempotência garantida pelo banco e uma demo pública.",
+    description:
+      "Núcleo financeiro em Java 25 + Spring Boot: lançamentos imutáveis, saldo calculado em SQL, idempotência via constraint única com ON CONFLICT e API REST com Basic auth, Flyway, rate limit e CORS. O front em React + Vite + Tailwind traz lançamento de transações com chave idempotente persistida na aba, sugestão de conta por LLM, importação de extrato por imagem e exportação em CSV. Backend coberto por testes de integração com Testcontainers.",
+    stack: ["Java 25", "Spring Boot", "PostgreSQL", "Flyway", "React", "Docker"],
+    github: "https://github.com/DevNic0las/Ledger-Lens",
+    live: "https://ledger-lens-5c2.pages.dev/",
+    featured: true,
+    wide: true,
+    image: "/projects/ledger-lens.png",
+    imageAlt: "Tela de login do LedgerLens com o formulário de acesso à demo",
+    previewUrl: "ledger-lens-5c2.pages.dev",
+  },
+  {
+    number: "02",
     name: "OrderFlow",
     highlight:
       "Fluxo de pedidos orientado a eventos com Outbox Pattern, idempotência e compensação para aumentar a confiabilidade diante de falhas.",
     description:
-      "Sistema de pedidos distribuído em Java 21 + Spring Boot sobre RabbitMQ. Cada serviço tem seu próprio schema e reage a eventos, sem chamada síncrona no fluxo de negócio. Saga coreografada com compensação (o estoque é devolvido quando o pagamento recusa), Outbox Pattern para publicar eventos na mesma transação da gravação do pedido, idempotência via INSERT ... ON CONFLICT e DLQ para mensagens não processáveis. Pagamento simulado (sempre aprova); o ramo de recusa é coberto por testes com Testcontainers. Deploy no Azure Container Apps via GitHub Actions, sujeito a cold start por ser JVM.",
+      "Sistema de pedidos distribuído em Java 21 + Spring Boot sobre RabbitMQ. Cada serviço tem seu próprio schema e reage a eventos, sem chamada síncrona no fluxo de negócio. Saga coreografada com compensação (o estoque é devolvido quando o pagamento recusa), Outbox Pattern para publicar eventos na mesma transação da gravação do pedido, idempotência via INSERT ... ON CONFLICT e DLQ para mensagens não processáveis. Pagamento simulado (sempre aprova); o ramo de recusa é coberto por testes com Testcontainers.",
     stack: ["Java 21", "Spring Boot", "RabbitMQ", "PostgreSQL", "Docker"],
     github: "https://github.com/DevNic0las/order-flow",
-    live: "https://web.proudpond-c6cb94c4.brazilsouth.azurecontainerapps.io/login",
-    featured: true,
-    // TODO: preencher com os dados reais da conta demo do OrderFlow, ex.: { user: "demo", pass: "demo123" }
-    demo: null,
-    // TODO: adicionar print em public/projects/orderflow.png
+    live: "",
+    featured: false,
+    wide: true,
     image: "",
+    imageAlt: "",
   },
   {
-    number: "02",
+    number: "03",
     name: "Support Ticket API",
     highlight:
       "Domínio rico com regras de negócio na própria entidade e identidade pública desacoplada do id interno.",
@@ -27,11 +42,12 @@ const projects = [
     github: "https://github.com/DevNic0las/support-ticket-api",
     live: "https://support-ticket-api-upaj.onrender.com/api/swagger-ui/index.html",
     featured: false,
-    // TODO: adicionar print em public/projects/support-ticket-api.png
+    wide: false,
     image: "",
+    imageAlt: "",
   },
   {
-    number: "03",
+    number: "04",
     name: "Ponte",
     highlight:
       "Frontend Angular/Ionic consumindo a API Spring Boot, com storage de token por estratégia (web/mobile) e build Android via Capacitor.",
@@ -41,8 +57,9 @@ const projects = [
     github: "https://github.com/DevNic0las/ponte-app-v2",
     live: "",
     featured: false,
-    // TODO: adicionar print em public/projects/ponte.png
+    wide: false,
     image: "",
+    imageAlt: "",
   },
 ];
 ---
@@ -57,16 +74,33 @@ const projects = [
       {
         projects.map((project) => (
           <article
-            class:list={["project-card", { featured: project.featured }]}
+            class:list={[
+              "project-card",
+              {
+                featured: project.featured,
+                wide: project.wide,
+                "has-image": Boolean(project.image),
+              },
+            ]}
+            data-spotlight
           >
             <div class="project-header">
-              <span class="project-number">{project.number}</span>
+              <div class="project-meta">
+                <span class="project-number">{project.number}</span>
+                {project.featured && (
+                  <span class="featured-badge">
+                    <span class="badge-dot" aria-hidden="true" />
+                    destaque
+                  </span>
+                )}
+              </div>
+
               <div class="project-links">
                 {project.github && (
                   <a
                     href={project.github}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     class="project-link"
                     aria-label={`Ver código de ${project.name} no GitHub`}
                   >
@@ -86,10 +120,11 @@ const projects = [
                   <a
                     href={project.live}
                     target="_blank"
-                    rel="noopener"
-                    class="project-link"
+                    rel="noopener noreferrer"
+                    class="project-link project-link-live"
                     aria-label={`Ver ${project.name} ao vivo`}
                   >
+                    <span class="live-dot" aria-hidden="true" />
                     <svg
                       width="14"
                       height="14"
@@ -107,42 +142,38 @@ const projects = [
               </div>
             </div>
 
-            <h3 class="project-name">
-              {project.featured && <span class="featured-badge">principal</span>}
-              {project.name}
-            </h3>
+            <div class="project-body">
+              <div class="project-content">
+                <h3 class="project-name">{project.name}</h3>
+                <p class="project-highlight">{project.highlight}</p>
+                <p class="project-description">{project.description}</p>
 
-            {project.image && (
-              <img
-                class="project-image"
-                src={project.image}
-                alt={`Print do projeto ${project.name}`}
-                loading="lazy"
-                decoding="async"
-                width="640"
-                height="360"
-              />
-            )}
-
-            <p class="project-highlight">{project.highlight}</p>
-            <p class="project-description">{project.description}</p>
-
-            {project.demo && (
-              <div class="project-demo">
-                <span class="demo-label">acesso demo</span>
-                <span class="demo-cred">
-                  <span class="demo-key">user</span> {project.demo.user}
-                </span>
-                <span class="demo-cred">
-                  <span class="demo-key">pass</span> {project.demo.pass}
-                </span>
+                <div class="project-stack">
+                  {project.stack.map((tech) => (
+                    <span class="stack-tag">{tech}</span>
+                  ))}
+                </div>
               </div>
-            )}
 
-            <div class="project-stack">
-              {project.stack.map((tech) => (
-                <span class="stack-tag">{tech}</span>
-              ))}
+              {project.image && (
+                <figure class="project-shot">
+                  <div class="project-shot-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span class="project-shot-url">{project.previewUrl}</span>
+                  </div>
+                  <img
+                    class="project-image"
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="800"
+                  />
+                </figure>
+              )}
             </div>
           </article>
         ))
@@ -151,39 +182,99 @@ const projects = [
   </div>
 </section>
 
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+
+  if (!reduceMotion && canHover) {
+    document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--spot-x');
+        card.style.removeProperty('--spot-y');
+      });
+    });
+  }
+</script>
+
 <style>
   .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .project-card {
-    padding: clamp(1.75rem, 4vw, 2.5rem) 0;
-    border-bottom: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    overflow: hidden;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%),
+      var(--bg-card);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
 
-  /* Projeto principal: mais destaque, não mais espaço */
+  .project-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Magic UI-style spotlight that follows the pointer over the card. */
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(74, 222, 128, 0.11),
+      transparent 65%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .project-card.featured,
+  .project-card.wide {
+    grid-column: 1 / -1;
+  }
+
   .project-card.featured {
-    padding-left: clamp(1rem, 3vw, 1.5rem);
-    border-left: 2px solid var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
   }
 
-  .project-card.featured .project-name {
-    font-size: var(--text-featured);
-    color: var(--text-primary);
-  }
-
-  .project-card.featured .project-highlight {
-    font-size: var(--text-lead);
-    color: var(--text-primary);
-    max-width: 60ch;
-  }
-
-  .project-card.featured .project-description {
-    color: var(--text-secondary);
-    max-width: 68ch;
+  .project-card.featured::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.14), transparent 70%);
+    pointer-events: none;
   }
 
   .project-header {
@@ -191,18 +282,48 @@ const projects = [
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 0.85rem;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
   }
 
   .project-number {
     font-family: var(--font-mono);
     font-size: var(--text-meta);
-    color: var(--text-secondary);
+    color: var(--text-muted);
     letter-spacing: 0.1em;
+  }
+
+  .featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+  }
+
+  .badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: projects-pulse 2.4s ease-in-out infinite;
   }
 
   .project-links {
     display: flex;
+    align-items: center;
     gap: 0.25rem;
   }
 
@@ -212,37 +333,57 @@ const projects = [
     gap: 0.35rem;
     min-height: 44px;
     padding: 0 0.6rem;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-secondary);
-    transition: color 0.2s;
     letter-spacing: 0.04em;
+    transition: color 0.2s ease, background 0.2s ease;
   }
 
   .project-link:hover {
     color: var(--accent);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .project-link-live {
+    color: var(--text-primary);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .project-body {
+    display: block;
+  }
+
+  .project-card.has-image .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: center;
+  }
+
+  .project-content {
+    min-width: 0;
   }
 
   .project-name {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
     font-size: var(--text-project);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--text-primary);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
-  .featured-badge {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-    border-radius: 2px;
-    padding: 0.1rem 0.45rem;
+  .project-card.featured .project-name {
+    font-size: var(--text-featured);
+    color: var(--text-primary);
   }
 
   .project-highlight {
@@ -250,7 +391,12 @@ const projects = [
     color: var(--text-secondary);
     max-width: 60ch;
     line-height: 1.55;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .project-card.featured .project-highlight {
+    font-size: var(--text-lead);
+    color: var(--text-primary);
   }
 
   .project-description {
@@ -258,50 +404,61 @@ const projects = [
     color: var(--text-secondary);
     max-width: 68ch;
     line-height: 1.65;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .project-card.wide .project-description {
+    max-width: 80ch;
+  }
+
+  .project-shot {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+    transition: transform 0.35s ease, border-color 0.25s ease;
+  }
+
+  .project-card:hover .project-shot {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+  }
+
+  .project-shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .project-shot-bar > span:not(.project-shot-url) {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .project-shot-url {
+    margin-left: 0.4rem;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .project-image {
     display: block;
     width: 100%;
-    max-width: 640px;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    margin-bottom: 1.25rem;
-  }
-
-  .project-demo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--accent);
-    border-radius: 3px;
-    background: var(--bg-card);
-    margin-bottom: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-secondary);
-  }
-
-  .demo-label {
-    color: var(--accent);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 10px;
-  }
-
-  .demo-cred {
-    overflow-wrap: anywhere;
-  }
-
-  .demo-key {
-    color: var(--text-muted);
   }
 
   .project-stack {
@@ -314,15 +471,64 @@ const projects = [
     font-family: var(--font-mono);
     font-size: var(--text-meta);
     letter-spacing: 0.06em;
-    padding: 0.25rem 0.6rem;
+    padding: 0.28rem 0.65rem;
     border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
     color: var(--text-secondary);
-    border-radius: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .project-card:hover .stack-tag {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  @keyframes projects-pulse {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 8px var(--accent);
+    }
+    50% {
+      opacity: 0.55;
+      box-shadow: 0 0 2px var(--accent);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .projects-list {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card.has-image .project-body {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card.has-image .project-shot {
+      order: -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-shot,
+    .badge-dot {
+      transition: none;
+      animation: none;
+    }
+    .project-card:hover,
+    .project-card:hover .project-shot {
+      transform: none;
+    }
   }
 
   @media (max-width: 480px) {
-    .project-card.featured {
-      padding-left: 0.9rem;
+    .project-card {
+      padding: 1.1rem;
+    }
+
+    .project-link {
+      padding: 0 0.45rem;
     }
   }
 </style>

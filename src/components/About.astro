@@ -6,24 +6,28 @@
     <p class="section-label">sobre mim</p>
 
     <div class="about-inner">
-      <h2>Backend em Java/Spring,<br />com foco em confiabilidade.</h2>
+      <div class="about-head">
+        <h2>Backend em Java/Spring,<br />com foco em confiabilidade.</h2>
 
-      <p>
-        Desenvolvedor backend júnior com foco em Java e Spring Boot. Construo
-        APIs REST e sistemas assíncronos com mensageria, retry e DLQ, buscando
-        consistência e cobrindo o código com testes automatizados.
-      </p>
+        <div class="about-tags">
+          <span class="tag">clean code</span>
+          <span class="tag">boas práticas</span>
+          <span class="tag">aprendizado contínuo</span>
+        </div>
+      </div>
 
-      <p>
-        Atuo voluntariamente como desenvolvedor backend em uma SaaS B2B
-        (Node.js, Fastify, TypeScript, Prisma) e tenho projetos no ar — abra,
-        leia o código e busco minha primeira oportunidade remota.
-      </p>
+      <div class="about-copy">
+        <p>
+          Desenvolvedor backend júnior com foco em Java e Spring Boot. Construo
+          APIs REST e sistemas assíncronos com mensageria, retry e DLQ, buscando
+          consistência e cobrindo o código com testes automatizados.
+        </p>
 
-      <div class="about-tags">
-        <span class="tag">clean code</span>
-        <span class="tag">boas práticas</span>
-        <span class="tag">aprendizado contínuo</span>
+        <p>
+          Atuo voluntariamente como desenvolvedor backend em uma SaaS B2B
+          (Node.js, Fastify, TypeScript, Prisma) e tenho projetos no ar — abra,
+          leia o código e busco minha primeira oportunidade remota.
+        </p>
       </div>
     </div>
   </div>
@@ -31,25 +35,36 @@
 
 <style>
   .about-inner {
-    max-width: 68ch;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
   }
 
-  .about-inner h2 {
+  .about-head h2 {
     margin-bottom: 1.5rem;
   }
 
-  .about-inner p {
+  .about-copy {
+    padding-left: clamp(1.25rem, 3vw, 2rem);
+    border-left: 1px solid var(--border);
+  }
+
+  .about-copy p {
     color: var(--text-secondary);
     font-size: var(--text-body);
-    line-height: 1.7;
+    line-height: 1.75;
     margin-bottom: 1rem;
+  }
+
+  .about-copy p:last-child {
+    margin-bottom: 0;
   }
 
   .about-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.5rem;
   }
 
   .tag {
@@ -57,8 +72,19 @@
     font-size: var(--text-meta);
     padding: 0.3rem 0.75rem;
     border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
     color: var(--text-secondary);
-    border-radius: 2px;
     letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 720px) {
+    .about-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .about-copy {
+      padding-left: 1rem;
+    }
   }
 </style>
